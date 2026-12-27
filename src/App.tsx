@@ -1083,15 +1083,15 @@ export default function App() {
                 <span className="text-sm font-bold text-zinc-900">{item.name}</span>
                 <button onClick={() => removeFromCart(item.product_id)} className="text-zinc-400 hover:text-red-600"><Trash2 size={14} /></button>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="flex-[4]">
+              <div className="flex items-end gap-2 flex-wrap">
+                <div className="flex-[4] min-w-[calc(5ch+1.75rem)]">
                   <label className="text-[10px] text-zinc-400 uppercase font-bold">Qty</label>
                   <div className="flex gap-1">
                     <input 
                       type="number" 
                       value={item.quantity || ''} 
                       onChange={(e) => updateCartItem(item.product_id, 'quantity', e.target.value === '' ? 0 : parseFloat(e.target.value))}
-                      className="w-full bg-white border border-zinc-200 rounded px-2 py-1 text-sm min-w-[50px]"
+                      className="amount-input w-full bg-white border border-zinc-200 rounded px-2 py-1.5 text-sm"
                     />
                     {item.unit_type !== 'unit' && (
                       <select
@@ -1114,28 +1114,28 @@ export default function App() {
                     )}
                   </div>
                 </div>
-                <div className="flex-[2]">
+                <div className="flex-[2] min-w-[calc(5ch+1.75rem)]">
                   <label className="text-[10px] text-zinc-400 uppercase font-bold truncate">Price</label>
                   {item.is_custom ? (
                     <input 
                       type="number" 
                       value={item.selling_price || ''} 
                       onChange={(e) => updateCartItem(item.product_id, 'selling_price', e.target.value === '' ? 0 : parseFloat(e.target.value))}
-                      className="w-full bg-white border border-zinc-200 rounded px-1 py-1 text-sm font-medium"
+                      className="amount-input w-full bg-white border border-zinc-200 rounded px-2 py-1.5 text-sm font-medium"
                     />
                   ) : (
-                    <div className="text-sm font-medium text-zinc-600 py-1">
+                    <div className="text-sm font-medium text-zinc-600 py-1.5 tabular-nums">
                       {item.selling_price}
                     </div>
                   )}
                 </div>
-                <div className="flex-[2.5] text-right">
+                <div className="flex-[2.5] min-w-[calc(5ch+1.75rem)] text-right">
                   <label className="text-[10px] text-zinc-400 uppercase font-bold block">Total</label>
                   <input 
                     type="number" 
                     value={item.manual_total !== undefined ? item.manual_total : ( (item.selected_unit === 'g' ? item.quantity / 1000 : (item.selected_unit === 'quarter' ? item.quantity / 4 : item.quantity)) * item.selling_price )} 
                     onChange={(e) => updateCartItem(item.product_id, 'manual_total', e.target.value === '' ? undefined : parseFloat(e.target.value))}
-                    className={`w-full bg-white border rounded px-2 py-1 text-sm font-bold text-right ${item.manual_total !== undefined ? 'border-emerald-500 text-emerald-700' : 'border-zinc-200 text-zinc-900'}`}
+                    className={`amount-input w-full bg-white border rounded px-2 py-1.5 text-sm font-bold text-right ${item.manual_total !== undefined ? 'border-emerald-500 text-emerald-700' : 'border-zinc-200 text-zinc-900'}`}
                   />
                 </div>
               </div>
@@ -1242,7 +1242,7 @@ export default function App() {
                     {editingProduct?.id === product.id ? (
                       <input 
                         type="number"
-                        className="p-1 border rounded text-sm w-24" 
+                        className="amount-input p-2 border rounded text-sm w-28 max-w-full" 
                         value={editingProduct.cost_price || ''} 
                         onChange={e => setEditingProduct({...editingProduct, cost_price: e.target.value === '' ? 0 : parseFloat(e.target.value)})}
                       />
@@ -1254,7 +1254,7 @@ export default function App() {
                     {editingProduct?.id === product.id ? (
                       <input 
                         type="number"
-                        className="p-1 border rounded text-sm w-24" 
+                        className="amount-input p-2 border rounded text-sm w-28 max-w-full" 
                         value={editingProduct.selling_price || ''} 
                         onChange={e => setEditingProduct({...editingProduct, selling_price: e.target.value === '' ? 0 : parseFloat(e.target.value)})}
                       />
@@ -1266,7 +1266,7 @@ export default function App() {
                     {editingProduct?.id === product.id ? (
                       <input 
                         type="number"
-                        className="p-1 border rounded text-sm w-24" 
+                        className="amount-input p-2 border rounded text-sm w-28 max-w-full" 
                         value={editingProduct.quantity || ''} 
                         onChange={e => setEditingProduct({...editingProduct, quantity: e.target.value === '' ? 0 : parseFloat(e.target.value)})}
                       />
@@ -1280,7 +1280,7 @@ export default function App() {
                     {editingProduct?.id === product.id ? (
                       <input 
                         type="number"
-                        className="p-1 border rounded text-sm w-24" 
+                        className="amount-input p-2 border rounded text-sm w-28 max-w-full" 
                         value={editingProduct.min_stock || ''} 
                         onChange={e => setEditingProduct({...editingProduct, min_stock: e.target.value === '' ? 0 : parseFloat(e.target.value)})}
                       />
@@ -1325,7 +1325,7 @@ export default function App() {
 
     return (
       <div className="space-y-8">
-        <div className="max-w-2xl mx-auto bg-white p-8 rounded-2xl border border-zinc-200 shadow-sm">
+        <div className="max-w-2xl mx-auto bg-white p-4 sm:p-8 rounded-2xl border border-zinc-200 shadow-sm">
           <h2 className="text-2xl font-serif italic text-zinc-900 mb-6">Stock Arrival</h2>
           
           <form onSubmit={handleStockArrival} className="space-y-4">
@@ -1371,7 +1371,7 @@ export default function App() {
                 <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-100 mb-4">
                   <p className="text-xs text-emerald-700 font-medium">✨ This looks like a new product. Please fill in the details below.</p>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-zinc-400 uppercase tracking-widest mb-2">Unit Type</label>
                     <select 
@@ -1388,7 +1388,7 @@ export default function App() {
                     <label className="block text-xs font-bold text-zinc-400 uppercase tracking-widest mb-2">Selling Price</label>
                     <input 
                       type="number" 
-                      className="w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                      className="amount-input w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                       value={arrivalForm.selling_price || ''}
                       onChange={(e) => setArrivalForm({ ...arrivalForm, selling_price: parseFloat(e.target.value) || 0 })}
                     />
@@ -1398,7 +1398,7 @@ export default function App() {
                   <label className="block text-xs font-bold text-zinc-400 uppercase tracking-widest mb-2">Min Stock Alert</label>
                   <input 
                     type="number" 
-                    className="w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                    className="amount-input w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                     value={arrivalForm.min_stock || ''}
                     onChange={(e) => setArrivalForm({ ...arrivalForm, min_stock: parseFloat(e.target.value) || 0 })}
                   />
@@ -1406,13 +1406,13 @@ export default function App() {
               </motion.div>
             )}
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold text-zinc-400 uppercase tracking-widest mb-2">Quantity</label>
                 <input 
                   type="number" 
                   step="0.01"
-                  className="w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="amount-input w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   value={arrivalForm.quantity || ''}
                   onChange={(e) => setArrivalForm({ ...arrivalForm, quantity: e.target.value === '' ? 0 : parseFloat(e.target.value) })}
                   required
@@ -1422,7 +1422,7 @@ export default function App() {
                 <label className="block text-xs font-bold text-zinc-400 uppercase tracking-widest mb-2">Cost Price (Unit)</label>
                 <input 
                   type="number" 
-                  className="w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="amount-input w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   value={arrivalForm.cost_price || ''}
                   onChange={(e) => setArrivalForm({ ...arrivalForm, cost_price: e.target.value === '' ? 0 : parseFloat(e.target.value) })}
                   required
