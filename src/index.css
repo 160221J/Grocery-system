@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+/* Amount/qty fields: keep at least 5 digits visible, including on small phones. */
+.amount-input {
+  min-width: calc(5ch + 1.75rem);
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.amount-input::-webkit-outer-spin-button,
+.amount-input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
